@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b75">
+  <title>後台管理｜第 14 題線上講座</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-number">14</span><span>線上講座</span></a>
+      <div class="header-tags"><a href="index.html">回到報名頁</a><span>管理後台</span></div>
+    </div>
+  </header>
+  <main class="page-shell admin-shell">
+    <section class="admin-title-row">
+      <div><p class="eyebrow">WEBINAR ADMIN</p><h1>報名名單與活動管理</h1><p class="lead">資料來自 Apps Script 與 Google 試算表。</p></div>
+      <span class="status-pill status-loading" id="admin-status">尚未登入</span>
+    </section>
+
+    <section class="panel login-panel" id="login-panel" aria-labelledby="login-heading">
+      <div class="panel-heading"><span class="step-mark">🔒</span><div><p class="eyebrow">ADMIN ACCESS</p><h2 id="login-heading">管理者登入</h2></div></div>
+      <form id="login-form" class="login-form">
+        <div class="field"><label for="admin-password">後台密碼</label><input id="admin-password" type="password" autocomplete="current-password" placeholder="輸入 Apps Script 指令碼屬性設定的密碼" required></div>
+        <button class="button button-primary" id="login-button" type="submit">登入並載入名單</button>
+      </form>
+      <p class="form-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+      <p class="field-hint">密碼只保存在目前分頁的 sessionStorage，前端程式不含密碼。</p>
+    </section>
+
+    <section class="admin-content" id="admin-content" hidden>
+      <div class="stats-grid admin-stats">
+        <div class="stat"><span class="stat-label">正取</span><strong id="admin-admitted">0</strong></div>
+        <div class="stat"><span class="stat-label">候補</span><strong id="admin-waitlist">0</strong></div>
+        <div class="stat"><span class="stat-label">已取消</span><strong id="admin-cancelled">0</strong></div>
+        <div class="stat"><span class="stat-label">名額</span><strong id="admin-capacity">5</strong></div>
+      </div>
+      <section class="panel admin-tools">
+        <div class="admin-toolbar">
+          <div><p class="eyebrow">REGISTRATION CONTROL</p><h2>報名開關</h2><p class="field-hint" id="admin-open-detail">讀取中</p></div>
+          <button class="button button-secondary" type="button" id="toggle-open" disabled>切換報名狀態</button>
+        </div>
+        <div class="admin-toolbar search-toolbar">
+          <div><p class="eyebrow">ATTENDEE LIST</p><h2>所有報名</h2></div>
+          <div class="search-actions"><label class="sr-only" for="search-input">搜尋名單</label><input id="search-input" type="search" placeholder="搜尋姓名、Email、狀態…"><button class="button button-outline" type="button" id="export-csv">匯出 CSV</button></div>
+        </div>
+        <p class="table-count" id="table-count">0 筆資料</p>
+        <div class="table-wrap" tabindex="0" aria-label="可左右捲動的報名名單">
+          <table>
+            <thead><tr><th>時間</th><th>查詢碼</th><th>狀態</th><th>姓名</th><th>Email</th><th>電話</th><th>服務單位</th><th>想問講者的問題</th><th>候補順位</th></tr></thead>
+            <tbody id="registration-rows"><tr><td colspan="9" class="empty-row">登入後載入名單。</td></tr></tbody>
+          </table>
+        </div>
+        <p class="form-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+        <button class="button button-quiet logout-button" id="logout-button" type="button">登出</button>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><div><strong>資通四勤　121271035　謝力翔</strong><span class="footer-meta">活動報名系統・課程作業</span></div><div class="footer-links"><a href="https://github.com/vire7354-creator/online-webinar" target="_blank" rel="noopener noreferrer">原始碼 ↗</a><span>前端 <b>v1</b></span><span>API <b id="api-version">—</b></span></div></div></footer>
+</body>
+</html>
+
+
