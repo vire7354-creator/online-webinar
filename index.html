@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b75">
+  <title>第 14 題｜線上講座報名</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="線上講座首頁">
+        <span class="brand-number">14</span>
+        <span>線上講座</span>
+      </a>
+      <div class="header-tags"><span>ONLINE WEBINAR</span><span>研討會與講座</span></div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-grid">
+      <div>
+        <p class="eyebrow">第 14 題・活動報名</p>
+        <h1>把好問題，帶進講座現場。</h1>
+        <p class="lead">用視訊會議舉辦的線上講座。名額額滿後仍可候補，只有正取者能在查詢報名時取得會議連結。</p>
+      </div>
+      <div class="signal-card" aria-label="活動形式：線上視訊講座">
+        <svg class="signal-art" viewBox="0 0 220 160" role="img" aria-label="視訊講座插圖">
+          <rect x="18" y="22" width="184" height="112" rx="18" fill="#e8f0ff"/>
+          <rect x="31" y="35" width="107" height="76" rx="11" fill="#183f7b"/>
+          <circle cx="84" cy="63" r="16" fill="#ffcd55"/>
+          <path d="M57 101c3-17 15-25 27-25s24 8 27 25" fill="#7ca4e8"/>
+          <path d="m146 61 34-17v54l-34-17z" fill="#3568b4"/>
+          <rect x="72" y="119" width="48" height="6" rx="3" fill="#9db5dd"/>
+          <circle cx="168" cy="115" r="19" fill="#f8c84c"/>
+          <path d="M160 115h16m-8-8v16" stroke="#173d74" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="signal-caption">LIVE · ONLINE</span>
+      </div>
+    </section>
+
+    <section class="status-card" aria-labelledby="status-heading">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">活動資訊</p>
+          <h2 id="status-heading">報名狀況</h2>
+        </div>
+        <span class="status-pill status-loading" id="open-status" aria-live="polite">讀取中</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><span class="stat-label">名額</span><strong id="capacity-count">—</strong></div>
+        <div class="stat"><span class="stat-label">正取</span><strong id="admitted-count">—</strong></div>
+        <div class="stat"><span class="stat-label">候補</span><strong id="waitlist-count">—</strong></div>
+        <div class="stat stat-deadline"><span class="stat-label">報名截止</span><strong id="deadline-value">讀取中</strong></div>
+      </div>
+      <p class="inline-alert" id="info-message" role="status" hidden></p>
+      <p class="event-rule"><span class="rule-icon" aria-hidden="true">↗</span> 請填寫課程用假資料。會議連結只會提供給正取者，候補遞補後可重新查詢。</p>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel" aria-labelledby="register-heading">
+        <div class="panel-heading">
+          <span class="step-mark">01</span>
+          <div><p class="eyebrow">JOIN THE WEBINAR</p><h2 id="register-heading">填寫報名資料</h2></div>
+        </div>
+        <p class="fake-data-note"><strong>課程作業提醒</strong> 請勿填寫真實的個人資料，姓名、Email、電話都使用假資料。</p>
+        <form id="registration-form" novalidate>
+          <div class="field-grid">
+            <div class="field" data-field="name">
+              <label for="name">姓名 <span class="required">必填</span></label>
+              <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="例如：王小明" required>
+              <small class="field-error" id="name-error"></small>
+            </div>
+            <div class="field" data-field="email">
+              <label for="email">Email <span class="required">必填</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="example@mail.test" required>
+              <small class="field-error" id="email-error"></small>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="phone">電話 <span class="required">必填</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="09 開頭，共 10 碼" required>
+              <small class="field-error" id="phone-error"></small>
+            </div>
+            <div class="field" data-field="serviceUnit">
+              <label for="serviceUnit">服務單位 <span class="required">必填</span></label>
+              <input id="serviceUnit" name="serviceUnit" maxlength="120" placeholder="例如：資訊服務處" required>
+              <small class="field-error" id="serviceUnit-error"></small>
+            </div>
+            <div class="field field-wide" data-field="speakerQuestion">
+              <label for="speakerQuestion">想問講者的問題 <span class="optional">選填</span></label>
+              <textarea id="speakerQuestion" name="speakerQuestion" rows="3" maxlength="1000" placeholder="有想請教講者的問題嗎？"></textarea>
+              <small class="field-hint">最多 1000 字</small>
+              <small class="field-error" id="speakerQuestion-error"></small>
+            </div>
+          </div>
+          <div class="privacy-box">
+            <p>蒐集目的：辦理本次講座報名、候補遞補與相關聯絡。保存期限：課程作業展示結束後 30 日內刪除。</p>
+            <label class="check-row" for="consent"><input id="consent" name="consent" type="checkbox"><span>我已閱讀個資告知並同意上述資料使用方式。</span></label>
+            <small class="field-error" id="consent-error"></small>
+          </div>
+          <button class="button button-primary button-wide" id="register-button" type="submit" disabled>讀取活動資訊中</button>
+          <p class="form-feedback" id="register-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <section class="success-card" id="register-success" aria-live="polite" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <div class="success-main">
+            <p class="eyebrow">REGISTRATION RECEIVED</p>
+            <h3 id="success-title">報名完成</h3>
+            <p id="success-detail"></p>
+            <div class="code-box"><span>你的查詢碼</span><strong id="success-code"></strong><button class="button button-quiet" id="copy-code" type="button">複製</button></div>
+            <p class="success-footnote">請保存查詢碼，之後可用查詢碼和 Email 查詢或取消。</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel lookup-panel" aria-labelledby="lookup-heading">
+        <div class="panel-heading">
+          <span class="step-mark step-mark-light">02</span>
+          <div><p class="eyebrow">CHECK YOUR STATUS</p><h2 id="lookup-heading">查詢與取消</h2></div>
+        </div>
+        <p class="muted-copy">輸入報名成功時取得的查詢碼和 Email。正取者可以在查詢結果查看會議連結。</p>
+        <form id="lookup-form" novalidate>
+          <div class="field" data-field="lookup-code">
+            <label for="lookup-code">8 碼查詢碼</label>
+            <input id="lookup-code" name="code" autocomplete="off" maxlength="8" autocapitalize="characters" placeholder="例如：A2BC34DE" required>
+            <small class="field-error" id="lookup-code-error"></small>
+          </div>
+          <div class="field" data-field="lookup-email">
+            <label for="lookup-email">報名 Email</label>
+            <input id="lookup-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="報名時使用的 Email" required>
+            <small class="field-error" id="lookup-email-error"></small>
+          </div>
+          <button class="button button-secondary button-wide" id="lookup-button" type="submit">查詢報名</button>
+        </form>
+        <div class="lookup-result" id="lookup-result" role="status" aria-live="polite" hidden></div>
+        <div class="cancel-confirm" id="cancel-confirm" hidden>
+          <p><strong>確定取消這筆報名嗎？</strong><br><span>正取名額會由候補第一位遞補。</span></p>
+          <div class="confirm-actions"><button class="button button-danger" id="cancel-yes" type="button">確認取消</button><button class="button button-quiet" id="cancel-no" type="button">保留報名</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>資通四勤　121271035　謝力翔</strong><span class="footer-meta">活動報名系統・課程作業</span></div>
+      <div class="footer-links"><a href="https://github.com/vire7354-creator/online-webinar" target="_blank" rel="noopener noreferrer">原始碼 ↗</a><span>前端 <b>v1</b></span><span>API <b id="api-version">—</b></span></div>
+    </div>
+  </footer>
+</body>
+</html>
+
+
