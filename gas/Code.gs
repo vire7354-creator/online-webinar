@@ -31,13 +31,20 @@ function setup() {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(30000);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (!ss) throw apiError_("SETUP_REQUIRED");
+    const props = PropertiesService.getScriptProperties();
+    const existingId = props.getProperty("SPREADSHEET_ID");
+    const ss = existingId ? SpreadsheetApp.openById(existingId) :
+      (SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.create("線上講座報名資料"));
 
     const registrations = ensureSheet_(ss, REGISTRATIONS_SHEET, REGISTRATION_HEADERS);
     const settings = ensureSheet_(ss, SETTINGS_SHEET, SETTINGS_HEADERS);
     seedSettings_(settings);
-    PropertiesService.getScriptProperties().setProperty("SPREADSHEET_ID", ss.getId());
+    props.setProperty("SPREADSHEET_ID", ss.getId());
+    if (!props.getProperty("ADMIN_PASSWORD")) {
+      props.setProperty("ADMIN_PASSWORD", Utilities.getUuid() + Utilities.getUuid());
+    }
+    console.log("試算表已初始化：" + ss.getUrl());
+    console.log("後台密碼存於專案設定的 ADMIN_PASSWORD 指令碼屬性。");
 
     registrations.setFrozenRows(1);
     settings.setFrozenRows(1);
