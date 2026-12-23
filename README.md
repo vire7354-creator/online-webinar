@@ -16,12 +16,12 @@ GitHub Pages 網址：https://vire7354-creator.github.io/online-webinar/
 - gas/Code.gs：Apps Script 後端（需與部署版本保持一致）
 - README.md：架構、API、驗收紀錄與試算表檢視連結
 
-## 部署前設定
+## 部署與管理
 
-1. 在 config.js 唯一一行中，把 PASTE_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE 換成已部署的 Apps Script /exec 網址。
-2. 在 Apps Script 指令碼屬性設定 ADMIN_PASSWORD（課程驗收使用 just-admin），執行 setup() 建立工作表，再部署為網頁應用程式。
-3. 只使用假姓名、假 Email 與假電話測試。
-4. 將試算表檢視連結填在下方；不要在前端放入會議連結或後台密碼。
+1. 在 Google Apps Script 建立專案，貼上 gas/Code.gs，執行 setup() 並授權試算表存取。此函式會建立私人試算表及工作表，並在指令碼屬性儲存 SPREADSHEET_ID 與隨機產生的 ADMIN_PASSWORD。
+2. 在 Apps Script 選擇「部署 → 新增部署作業 → 網頁應用程式」，執行身分選擇自己，存取權選擇任何人。將部署後的 /exec 網址填入 config.js。更新程式後需建立新版本並更新部署。
+3. 管理者可在 Apps Script「專案設定 → 指令碼屬性」查看 ADMIN_PASSWORD，於 admin.html 登入。請勿將密碼或私人試算表分享給公眾。
+4. 僅使用假姓名、假 Email 與假電話測試。正式使用前請將 gas/Code.gs 的示範會議網址換成實際 HTTPS 會議連結並重新部署。
 
 ## 資料流
 
@@ -61,9 +61,9 @@ settings：key、value；預設包含 capacity=5、截止時間 2027-02-28T23:59
 - [ ] 關閉報名或超過截止時間後不能報名，但仍能查詢和取消。
 - [ ] admin.html 可登入、搜尋、查看統計、匯出 CSV、切換報名開關。
 
-測試紀錄：待 Apps Script 部署後以假資料實測。
+測試紀錄：以假資料測試，請依實際部署結果勾選上列項目。
 
-試算表檢視連結：Apps Script 部署並設定試算表共用後補上
+試算表由 setup() 建立，網址記錄於 Apps Script 執行記錄。含個資的試算表請維持私人存取。
 
 
 
